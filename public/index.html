@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honnaras Arts &amp; Lifestyle — Live Meta Ads Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#f6f6f3; --surface:#fff; --surface2:#f1f0ec; --surface3:#ebeae5;
+    --border:rgba(0,0,0,0.08); --border2:rgba(0,0,0,0.16);
+    --text:#1a1a18; --text2:#5f5e58; --text3:#9a9a92;
+    --green:#2f7d32; --green-bg:#e7f3e1; --red:#c0392b; --red-bg:#fbeae8;
+    --amber:#b9770a; --amber-bg:#fcf0db; --blue:#1f6fc4; --blue-bg:#e7f0fb;
+    --teal:#168a66; --teal-bg:#e2f4ee; --purple:#6a4ec9; --purple-bg:#eeeafc;
+    --accent:#1a1a18; --radius:14px; --radius-sm:8px; --pill:999px;
+    --shadow:0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#161614; --surface:#211f1d; --surface2:#2a2825; --surface3:#322f2b;
+    --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.16);
+    --text:#f1f0ec; --text2:#aba9a2; --text3:#6d6b64;
+    --green:#82c878; --green-bg:#1c2e18; --red:#f0938a; --red-bg:#341715;
+    --amber:#e3a943; --amber-bg:#332613; --blue:#6fb0ee; --blue-bg:#15263b;
+    --teal:#4cc096; --teal-bg:#10302612; --purple:#a48ef0; --purple-bg:#221a3a;
+    --accent:#f1f0ec; --shadow:0 1px 2px rgba(0,0,0,0.2), 0 4px 16px rgba(0,0,0,0.25);
+  }}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
+  .page{max-width:1140px;margin:0 auto;padding:1.75rem 1.5rem 3rem;}
+  .header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#6a4ec9,#1f6fc4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;}
+  .brand h1{font-size:19px;font-weight:650;letter-spacing:-0.01em;}
+  .brand .sub{font-size:12.5px;color:var(--text2);margin-top:1px;}
+  .header-right{display:flex;align-items:center;gap:10px;}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,125,50,.45);}70%{box-shadow:0 0 0 7px rgba(47,125,50,0);}100%{box-shadow:0 0 0 0 rgba(47,125,50,0);}}
+  .live-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green);background:var(--green-bg);padding:5px 11px;border-radius:var(--pill);}
+  .updated{font-size:12px;color:var(--text3);}
+  .datebar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:1.25rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .date-presets{display:flex;gap:6px;flex-wrap:wrap;}
+  .pill{font-size:13px;font-weight:550;color:var(--text2);background:transparent;border:1px solid transparent;border-radius:var(--pill);padding:7px 15px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+  .pill:hover{background:var(--surface2);color:var(--text);}
+  .pill.active{background:var(--accent);color:var(--bg);}
+  .refresh{margin-left:auto;}
+  .btn{font-size:13px;font-weight:550;color:var(--text2);background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .15s;}
+  .btn:hover{background:var(--surface2);color:var(--text);}
+  .spinning{animation:spin .9s linear infinite;}@keyframes spin{to{transform:rotate(360deg);}}
+  .section-label{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:0.07em;text-transform:uppercase;margin:1.75rem 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-label .ti{font-size:14px;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow);}
+  .kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .kpi-label{font-size:12.5px;color:var(--text2);font-weight:500;}
+  .kpi-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+  .kpi-value{font-size:25px;font-weight:680;letter-spacing:-0.02em;line-height:1.1;}
+  .kpi-sub{font-size:11.5px;color:var(--text3);margin-top:4px;}
+  .pos{color:var(--green)!important;}.neg{color:var(--red)!important;}
+  .ic-blue{background:var(--blue-bg);color:var(--blue);}.ic-green{background:var(--green-bg);color:var(--green);}
+  .ic-amber{background:var(--amber-bg);color:var(--amber);}.ic-red{background:var(--red-bg);color:var(--red);}
+  .ic-teal{background:var(--teal-bg);color:var(--teal);}.ic-purple{background:var(--purple-bg);color:var(--purple);}
+  /* Funnel */
+  .funnel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);}
+  .funnel-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+  .funnel-row:last-child{margin-bottom:0;}
+  .funnel-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .funnel-bar-wrap{flex:1;}
+  .funnel-bar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;}
+  .funnel-name{font-size:13px;font-weight:550;color:var(--text);}
+  .funnel-val{font-size:15px;font-weight:680;letter-spacing:-0.01em;}
+  .funnel-track{height:10px;background:var(--surface2);border-radius:var(--pill);overflow:hidden;}
+  .funnel-fill{height:100%;border-radius:var(--pill);transition:width .6s ease;}
+  .funnel-rate{font-size:11px;color:var(--text3);margin-top:3px;}
+  /* Campaign */
+  .camp{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-bottom:12px;}
+  .camp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;}
+  .camp-name{font-size:15.5px;font-weight:620;}
+  .camp-obj{font-size:12px;color:var(--text3);margin-top:3px;}
+  .status{font-size:11.5px;font-weight:650;padding:5px 11px;border-radius:var(--pill);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;}
+  .st-active{background:var(--green-bg);color:var(--green);}
+  .st-warn{background:var(--amber-bg);color:var(--amber);}
+  .st-paused{background:var(--surface3);color:var(--text2);}
+  .mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:10px;}
+  .m{background:var(--surface2);border-radius:var(--radius-sm);padding:10px 8px;text-align:center;}
+  .m-val{font-size:15px;font-weight:650;letter-spacing:-0.01em;}
+  .m-lbl{font-size:10.5px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:0.04em;}
+  .paused-toggle{margin:4px 0 0;}
+  .paused-empty{font-size:12.5px;color:var(--text3);}
+  .camp.dim{opacity:.6;}
+  /* Creative strategy */
+  .strat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
+  .strat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 17px;box-shadow:var(--shadow);}
+  .strat-tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:var(--pill);margin-bottom:11px;}
+  .strat-h{font-size:14.5px;font-weight:640;margin-bottom:7px;}
+  .strat-p{font-size:12.8px;line-height:1.55;color:var(--text2);}
+  .strat-p b{color:var(--text);font-weight:600;}
+  .strat ul{margin:9px 0 0;padding-left:18px;}
+  .strat li{font-size:12.6px;line-height:1.6;color:var(--text2);margin-bottom:3px;}
+  .tag-green{background:var(--green-bg);color:var(--green);}.tag-blue{background:var(--blue-bg);color:var(--blue);}
+  .tag-purple{background:var(--purple-bg);color:var(--purple);}.tag-amber{background:var(--amber-bg);color:var(--amber);}
+  .banner{background:var(--amber-bg);color:var(--amber);border-radius:var(--radius-sm);padding:11px 14px;font-size:13px;margin-bottom:1.25rem;display:flex;gap:8px;align-items:center;}
+  .err{background:var(--red-bg);color:var(--red);border-radius:var(--radius-sm);padding:14px;font-size:13.5px;margin-bottom:1.25rem;display:flex;gap:9px;align-items:flex-start;}
+  .skeleton{background:linear-gradient(90deg,var(--surface2) 25%,var(--surface3) 50%,var(--surface2) 75%);background-size:200% 100%;animation:sk 1.3s infinite;border-radius:var(--radius);height:96px;}
+  @keyframes sk{to{background-position:-200% 0;}}
+  .footer{text-align:center;font-size:12px;color:var(--text3);margin-top:2.5rem;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="brand">
+      <div class="brand-logo">H</div>
+      <div>
+        <h1>Honnaras Arts &amp; Lifestyle</h1>
+        <div class="sub">Meta Ads · live dashboard · auto-refreshes on every visit</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="live-badge"><span class="live-dot"></span> Live</span>
+      <span class="updated" id="updated">—</span>
+    </div>
+  </div>
+
+  <div class="datebar">
+    <div class="date-presets" id="presets">
+      <button class="pill active" data-p="today">Today</button>
+      <button class="pill" data-p="yesterday">Yesterday</button>
+      <button class="pill" data-p="last_7d">Last 7 days</button>
+      <button class="pill" data-p="last_30d">Last 30 days</button>
+    </div>
+    <button class="btn refresh" id="refreshBtn"><i class="ti ti-refresh" id="refreshIc"></i> Refresh</button>
+  </div>
+
+  <div id="notice"></div>
+
+  <div class="section-label"><i class="ti ti-chart-dots"></i> Performance overview</div>
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <div class="section-label"><i class="ti ti-filter"></i> Conversion funnel</div>
+  <div class="funnel" id="funnel"></div>
+
+  <div class="section-label"><i class="ti ti-speakerphone"></i> Active campaigns</div>
+  <div id="activeCampaigns"></div>
+  <div class="paused-toggle">
+    <button class="btn" id="pausedBtn"><i class="ti ti-eye"></i> Show paused campaigns (<span id="pausedCount">0</span>)</button>
+  </div>
+  <div id="pausedCampaigns" style="display:none;margin-top:12px;"></div>
+
+  <div class="section-label"><i class="ti ti-bulb"></i> What to create next — creative strategy for higher ROAS</div>
+  <div class="strat-grid" id="strategy"></div>
+
+  <div class="footer">
+    Live from the Meta Marketing API · data refreshes automatically each time this page is opened<br>
+    <span id="footerNote"></span>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let preset = "today";
+
+const fmt = (n) => Math.round(n).toLocaleString('en-IN');
+const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+const compact = (n) => n >= 100000 ? (n/100000).toFixed(2)+'L' : n >= 1000 ? (n/1000).toFixed(1)+'K' : String(Math.round(n));
+
+function setLoading(on){
+  $('refreshIc').classList.toggle('spinning', on);
+  if(on){ $('kpiGrid').innerHTML = Array(8).fill('<div class="skeleton" style="height:96px"></div>').join(''); }
+}
+
+async function load(){
+  setLoading(true);
+  $('notice').innerHTML = '';
+  try{
+    const res = await fetch('/api/insights?preset=' + preset + '&_=' + Date.now());
+    const data = await res.json();
+    if(data.error){ throw new Error(data.message || 'Could not reach Meta'); }
+    render(data);
+    const t = new Date();
+    $('updated').textContent = 'Updated ' + t.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    $('footerNote').textContent = 'Last fetched: ' + new Date(data.fetchedAt || Date.now()).toLocaleString('en-IN');
+    if(data.demo){
+      $('notice').innerHTML = '<div class="banner"><i class="ti ti-info-circle"></i> Showing <b>sample data</b> — set your META_ACCESS_TOKEN on the server to go live. Everything else works exactly the same.</div>';
+    }
+  }catch(e){
+    $('kpiGrid').innerHTML = '';
+    $('notice').innerHTML = '<div class="err"><i class="ti ti-alert-triangle" style="font-size:18px"></i><div><b>Couldn\'t load live data.</b><br>' + e.message + '<br><span style="color:var(--text3)">Usually means the Meta token expired — regenerate it and update the server env var.</span></div></div>';
+  }finally{
+    setLoading(false);
+  }
+}
+
+function render(d){
+  const a = d.account || {};
+  renderKPIs(a);
+  renderFunnel(a);
+  renderCampaigns(d.campaigns || []);
+}
+
+function renderKPIs(a){
+  const roasCls = a.roas >= 1 ? 'pos' : (a.roas > 0 ? 'neg' : '');
+  const cards = [
+    {ic:'ti-coin',cls:'ic-blue',label:'Spend',val:inr(a.spend),sub:'INR'},
+    {ic:'ti-eye',cls:'ic-blue',label:'Impressions',val:compact(a.impressions),sub:fmt(a.impressions)+' total'},
+    {ic:'ti-users',cls:'ic-blue',label:'Reach',val:compact(a.reach),sub:'people'},
+    {ic:'ti-click',cls:'ic-amber',label:'Clicks',val:fmt(a.clicks),sub:fmt(a.linkClicks)+' link clicks'},
+    {ic:'ti-percentage',cls:'ic-amber',label:'CTR',val:(a.ctr||0).toFixed(2)+'%',sub:inr(a.cpc)+' CPC'},
+    {ic:'ti-businessplan',cls:'ic-amber',label:'CPM',val:inr(a.cpm),sub:'per 1,000 views'},
+    {ic:'ti-shopping-bag',cls:'ic-green',label:'Purchases',val:String(a.purchases||0),sub: a.purchases?inr(a.spend/a.purchases)+' each':'—'},
+    {ic:'ti-trending-up',cls:a.roas>=1?'ic-green':'ic-red',label:'ROAS',val:(a.roas?a.roas.toFixed(2)+'×':'—'),sub:'return on spend',valCls:roasCls},
+  ];
+  $('kpiGrid').innerHTML = cards.map(c=>`
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">${c.label}</span><span class="kpi-ic ${c.cls}"><i class="ti ${c.ic}"></i></span></div>
+      <div class="kpi-value ${c.valCls||''}">${c.val}</div>
+      <div class="kpi-sub">${c.sub}</div>
+    </div>`).join('');
+}
+
+function renderFunnel(a){
+  const steps = [
+    {name:'Link clicks',val:a.linkClicks||0,ic:'ti-click',cls:'ic-blue',color:'#1f6fc4'},
+    {name:'Add to cart',val:a.addToCart||0,ic:'ti-shopping-cart-plus',cls:'ic-purple',color:'#6a4ec9'},
+    {name:'Checkout initiated',val:a.checkout||0,ic:'ti-shopping-cart',cls:'ic-amber',color:'#b9770a'},
+    {name:'Purchases',val:a.purchases||0,ic:'ti-shopping-bag',cls:'ic-green',color:'#2f7d32'},
+  ];
+  const max = Math.max(...steps.map(s=>s.val), 1);
+  $('funnel').innerHTML = steps.map((s,i)=>{
+    const pct = Math.max((s.val/max)*100, s.val>0?3:0);
+    let rate = '';
+    if(i>0){
+      const prev = steps[i-1].val;
+      rate = prev ? ((s.val/prev)*100).toFixed(1)+'% of previous step' : '—';
+    } else { rate = 'top of funnel'; }
+    return `<div class="funnel-row">
+      <div class="funnel-ic ${s.cls}"><i class="ti ${s.ic}"></i></div>
+      <div class="funnel-bar-wrap">
+        <div class="funnel-bar-top"><span class="funnel-name">${s.name}</span><span class="funnel-val">${fmt(s.val)}</span></div>
+        <div class="funnel-track"><div class="funnel-fill" style="width:${pct}%;background:${s.color}"></div></div>
+        <div class="funnel-rate">${rate}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function campCard(c, dim){
+  const delivering = c.delivering;
+  const stCls = delivering ? 'st-active' : (c.effectiveStatus==='ACTIVE' ? 'st-warn' : 'st-paused');
+  const stTxt = delivering ? 'Active' : (c.effectiveStatus==='ACTIVE' ? 'Not delivering (ad sets off)' : 'Paused');
+  const stIc = delivering ? 'ti-circle-filled' : 'ti-player-pause-filled';
+  if(!delivering && c.spend===0){
+    return `<div class="camp dim">
+      <div class="camp-head"><div><div class="camp-name">${c.name}</div><div class="camp-obj">${c.effectiveStatus}</div></div>
+      <span class="status st-paused"><i class="ti ti-player-pause"></i> Paused</span></div>
+      <div class="paused-empty">No delivery in this period.</div></div>`;
+  }
+  const roasCls = c.roas>=1?'pos':'neg';
+  return `<div class="camp ${dim?'dim':''}">
+    <div class="camp-head">
+      <div><div class="camp-name">${c.name}</div><div class="camp-obj">${c.effectiveStatus}</div></div>
+      <span class="status ${stCls}"><i class="ti ${stIc}" style="font-size:9px"></i> ${stTxt}</span>
+    </div>
+    <div class="mrow">
+      <div class="m"><div class="m-val">${inr(c.spend)}</div><div class="m-lbl">Spend</div></div>
+      <div class="m"><div class="m-val">${compact(c.impressions)}</div><div class="m-lbl">Impr.</div></div>
+      <div class="m"><div class="m-val">${compact(c.reach)}</div><div class="m-lbl">Reach</div></div>
+      <div class="m"><div class="m-val">${fmt(c.clicks)}</div><div class="m-lbl">Clicks</div></div>
+      <div class="m"><div class="m-val">${(c.ctr||0).toFixed(2)}%</div><div class="m-lbl">CTR</div></div>
+      <div class="m"><div class="m-val">${fmt(c.addToCart)}</div><div class="m-lbl">Add cart</div></div>
+      <div class="m"><div class="m-val">${fmt(c.checkout)}</div><div class="m-lbl">Checkout</div></div>
+      <div class="m"><div class="m-val">${c.purchases}</div><div class="m-lbl">Sales</div></div>
+      <div class="m"><div class="m-val ${roasCls}">${(c.roas||0).toFixed(2)}×</div><div class="m-lbl">ROAS</div></div>
+    </div>
+  </div>`;
+}
+
+function renderCampaigns(camps){
+  const active = camps.filter(c=>c.delivering);
+  const paused = camps.filter(c=>!c.delivering);
+  $('activeCampaigns').innerHTML = active.length ? active.map(c=>campCard(c,false)).join('')
+    : '<div class="camp"><div class="paused-empty">No campaigns are actively delivering in this period.</div></div>';
+  $('pausedCount').textContent = paused.length;
+  $('pausedCampaigns').innerHTML = paused.map(c=>campCard(c,true)).join('');
+}
+
+/* ---- creative strategy (study of what wins for devotional / ethnic-wear ecommerce) ---- */
+const STRATEGY = [
+  { tag:'tag-green', tagIc:'ti-flame', tag2:'Double down',
+    h:'Vernacular "deity dressing" reels',
+    p:'Your <b>Tamil & Hindi deity-dressing</b> creatives drive the most sales (ROAS 1.6×–5×). Regional language = trust = purchase.',
+    li:['Shoot the same dressing transformation in Telugu, Kannada & Marathi','Open with the finished look in the first 1 second (hook)','Keep it 8–15s, vertical 9:16, captions burned in'] },
+  { tag:'tag-blue', tagIc:'ti-scissors', tag2:'Fix the leak',
+    h:'Strong hook, weak close → add proof',
+    p:'High-CTR creatives (like Padmalakshmi at ~30% CTR) pull clicks but few buy. The gap is <b>trust at the product page</b>.',
+    li:['Add price + offer overlay so clickers self-qualify','Show fabric close-ups, packaging & a real customer wearing it','Add a 5-star review screenshot mid-video'] },
+  { tag:'tag-purple', tagIc:'ti-calendar-event', tag2:'Seasonal',
+    h:'Festival & occasion angles',
+    p:'Devotional buyers convert around <b>festivals and rituals</b>. Build a content calendar around them.',
+    li:['Tie creatives to upcoming Navratri / Varamahalakshmi / Diwali','"Gift for the puja room" angle for higher AOV','Countdown urgency: "ships before the festival"'] },
+  { tag:'tag-amber', tagIc:'ti-user-star', tag2:'Format test',
+    h:'UGC & carousel formats',
+    p:'Study top devotional brands: <b>UGC testimonials and carousels</b> consistently beat polished studio ads for ethnic wear.',
+    li:['Get 3 customers to record an unboxing on their phone','Carousel: one deity look per card, swipe to shop','Try a founder "why I started Honnaras" story ad'] },
+];
+function renderStrategy(){
+  $('strategy').innerHTML = STRATEGY.map(s=>`
+    <div class="strat">
+      <span class="strat-tag ${s.tag}"><i class="ti ${s.tagIc}"></i> ${s.tag2}</span>
+      <div class="strat-h">${s.h}</div>
+      <div class="strat-p">${s.p}</div>
+      <ul>${s.li.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+/* events */
+document.querySelectorAll('#presets .pill').forEach(p=>{
+  p.addEventListener('click',()=>{
+    document.querySelectorAll('#presets .pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    preset = p.dataset.p;
+    load();
+  });
+});
+$('refreshBtn').addEventListener('click', load);
+$('pausedBtn').addEventListener('click',()=>{
+  const el = $('pausedCampaigns');
+  const open = el.style.display !== 'none';
+  el.style.display = open ? 'none' : 'block';
+  $('pausedBtn').innerHTML = (open ? '<i class="ti ti-eye"></i> Show' : '<i class="ti ti-eye-off"></i> Hide') + ' paused campaigns (<span id="pausedCount">'+$('pausedCount').textContent+'</span>)';
+});
+
+renderStrategy();
+load();
+</script>
+</body>
+</html>
